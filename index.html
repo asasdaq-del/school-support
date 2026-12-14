@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>داعم مودل وأولياء الأمور - مدرسة ذكور غزة الجديدة الإعدادية أ</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--p:#0072bc;--pd:#00538a;--pl:#f0f9ff;--bg:#eef2f6;--txt:#1e293b;--mut:#64748b;--wa:#16a34a;--bdr:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif}
+body{background:var(--bg);color:var(--txt);display:flex;justify-content:center;height:100dvh;overflow:hidden}
+.app{width:100%;max-width:580px;background:#fff;display:flex;flex-direction:column;height:100%;box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.header{background:linear-gradient(135deg,#004b7c,#0072bc);color:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.h-info{display:flex;align-items:center;gap:10px}
+.logo{width:46px;height:46px;background:#fff;border-radius:12px;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:contain}
+.h-titles h1{font-size:15.5px;font-weight:800;line-height:1.3}
+.h-titles p{font-size:11.5px;opacity:.95;display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;background:#4ade80;border-radius:50%;display:inline-block}
+.h-actions{display:flex;gap:5px}
+.icon-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 9px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
+.quick-bar{background:#f8fafc;padding:9px 12px;border-bottom:1px solid var(--bdr);display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.quick-bar::-webkit-scrollbar{display:none}
+.chip{background:#fff;border:1px solid #bae6fd;color:var(--pd);padding:6px 12px;border-radius:20px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.chip:active,.chip:hover{background:var(--p);color:#fff}
+.chat-box{flex:1;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:#f8fafc}
+.msg{max-width:90%;padding:13px 15px;border-radius:16px;font-size:14.5px;line-height:1.65;word-wrap:break-word}
+.bot{background:#fff;color:var(--txt);align-self:flex-start;border-bottom-right-radius:4px;border:1px solid var(--bdr);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.user{background:var(--p);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
+.time{display:block;font-size:10px;margin-top:5px;opacity:.65;text-align:left}
+.menu-grid{display:grid;gap:7px;margin-top:10px}
+.opt-btn{background:var(--pl);border:1px solid #bae6fd;color:var(--pd);padding:10px 12px;border-radius:11px;text-align:right;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.opt-btn:hover{background:var(--p);color:#fff}
+.act-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:13.5px;font-weight:700;color:#fff;border:none;cursor:pointer}
+.btn-moodle{background:var(--p)}
+.btn-wa{background:var(--wa)}
+.btn-class{background:#0f766e}
+.btn-boss{background:#7c3aed}
+.grade{margin-bottom:8px}
+.grade summary{cursor:pointer;background:var(--pl);border:1px solid #bae6fd;color:var(--pd);padding:11px;border-radius:11px;font-weight:800;font-size:14px;margin-bottom:8px}
+.st-card.off{opacity:.55}
+.url-box{background:#f0f9ff;border:1px dashed var(--p);padding:7px;border-radius:8px;font-family:monospace;font-size:12.5px;color:var(--pd);margin:7px 0;text-align:center;direction:ltr;user-select:all;word-break:break-all}
+.warn{background:#fefce8;border-right:3px solid #eab308;padding:8px 10px;border-radius:8px;margin-top:8px;font-size:13px;color:#713f12}
+.input-area{padding:10px 12px;background:#fff;border-top:1px solid var(--bdr);display:flex;gap:8px;align-items:center}
+.input-area input{flex:1;padding:11px 15px;border:1.5px solid #cbd5e1;border-radius:24px;font-size:14px;outline:none;background:#f8fafc}
+.send-btn{width:44px;height:44px;border-radius:50%;background:var(--p);color:#fff;border:none;cursor:pointer;font-size:18px;flex-shrink:0}
+.credit{text-align:center;font-size:11px;color:var(--mut);padding:5px;background:#f8fafc;border-top:1px solid #f1f5f9}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:#fff;width:100%;max-width:400px;border-radius:18px;padding:18px;max-height:85dvh;overflow-y:auto}
+.m-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);padding-bottom:10px;margin-bottom:12px}
+.m-head h3{font-size:15.5px;font-weight:800;color:var(--pd)}
+.close-btn{background:#f1f5f9;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer}
+.st-card{display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;padding:11px;border-radius:12px;margin-bottom:8px;text-decoration:none;color:var(--txt)}
+.st-card h4{font-size:14.5px;font-weight:800;color:#14532d}
+.st-card p{font-size:12px;color:#166534;direction:ltr;text-align:right}
+.st-wa{background:var(--wa);color:#fff;padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700}
+.adm-form{display:grid;gap:8px;margin-top:10px}
+.adm-form input{padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:13.5px}
+.adm-item{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid var(--bdr);padding:8px 10px;border-radius:9px;margin-bottom:6px;font-size:13px}
+.del-btn{background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:6px;font-size:12px;cursor:pointer}
+/* ===== التصميم الجديد ===== */
+.app{background:#f4f7fb}
+.header{margin:10px 12px 0;border-radius:18px;padding:14px;background:linear-gradient(120deg,#4a9fd8,#1a6fae 45%,#07528a);flex-shrink:0;gap:8px}
+.logo{position:relative;width:48px;height:48px}
+.logo::after{content:"";position:absolute;top:-3px;left:-3px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.dot{display:none}
+.h-actions{display:grid;grid-template-columns:auto auto;gap:6px;align-items:center;flex-shrink:0}
+.h-actions button:nth-child(1){grid-area:2/1;background:none;border:none;font-size:17px;padding:4px}
+.h-actions button:nth-child(2){grid-area:2/2}
+.h-actions button:nth-child(3){grid-area:1/2}
+.quick-bar{background:none;border:none;padding:10px 12px}
+.chip{border-color:#d5dde8;color:var(--txt);padding:8px 13px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.chat-box{background:none;padding:4px 12px 12px}
+.bot{border:none;box-shadow:0 3px 14px rgba(15,40,70,.08)}
+.bot.welcome{max-width:100%;width:100%;align-self:stretch;flex-shrink:0}
+.welcome .time{display:none}
+.menu-title{font-weight:800;font-size:15px}
+.opt-btn{background:#f8fafc;border-color:#d5dde8;color:var(--txt);padding:11px 13px}
+.opt-btn b{font-size:20px;line-height:1;color:var(--mut);font-weight:400}
+.opt-btn:hover,.opt-btn:active{background:#1a6fae;border-color:#1a6fae;color:#fff}
+.opt-btn:hover b,.opt-btn:active b{color:#fff}
+.menu-grid{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--bdr)}
+.btn-wa{background:#22b455}
+.btn-class{background:#17998a}
+.btn-boss{background:#9a6dd0}
+.input-area{margin:0 12px;border:none;border-radius:16px;box-shadow:0 2px 10px rgba(15,40,70,.08)}
+.send-btn{background:#1565a8}
+.credit{background:none;border:none;padding:7px}
+@media(max-width:360px){.h-titles h1{font-size:14px}.icon-btn{font-size:11px;padding:5px 7px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="h-info">
+      <div class="logo"><img id="unrwaLogo" alt="UNRWA" onerror="this.parentElement.innerHTML='🇺🇳'"></div>
+      <div class="h-titles">
+        <h1>داعم مودل وأولياء الأمور</h1>
+        <p><span class="dot"></span> مدرسة ذكور غزة الجديدة الإعدادية أ</p>
+      </div>
+    </div>
+    <div class="h-actions">
+      <button class="icon-btn" onclick="openAdmin()">⚙️</button>
+      <button class="icon-btn" onclick="shareApp()">🔗 مشاركة</button>
+      <button class="icon-btn" onclick="showWelcome()">🔄 القائمة</button>
+    </div>
+  </div>
+  <div class="quick-bar">
+    <button class="chip" onclick="askId('app')">📱 تطبيق المودل</button>
+    <button class="chip" onclick="askId('web')">🌐 الدخول عبر الويب</button>
+    <button class="chip" onclick="askId('wa')">💬 مجموعة الواتساب</button>
+    <button class="chip" onclick="askId('pass')">🔒 كلمة المرور</button>
+    <button class="chip" onclick="askId('hw')">📝 تسليم الواجب</button>
+    <button class="chip" onclick="askId('courses')">📚 المواد</button>
+    <button class="chip" onclick="askId('net')">⚡ انقطاع النت</button>
+  </div>
+  <div class="chat-box" id="chatBox"></div>
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="اكتب استفسارك هنا..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <button class="send-btn" onclick="sendMsg()">➤</button>
+  </div>
+  <div class="credit">الأونروا (UNRWA) | إعداد: أ. إبراهيم مهدي</div>
+</div>
+
+<div class="modal-bg" id="supModal" onclick="if(event.target===this)closeM('supModal')">
+  <div class="modal">
+    <div class="m-head"><h3>💬 التواصل مع الدعم الفني عبر الواتس</h3><button class="close-btn" onclick="closeM('supModal')">✕</button></div>
+    <div id="staffBox"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="classModal" onclick="if(event.target===this)closeM('classModal')">
+  <div class="modal">
+    <div class="m-head"><h3>👨‍🏫 التواصل مع مربي الصف</h3><div><button class="close-btn" onclick="openEdit()" title="تعديل الأرقام">✏️</button> <button class="close-btn" onclick="closeM('classModal')">✕</button></div></div>
+    <div id="classBox"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="editModal">
+  <div class="modal">
+    <div class="m-head"><h3>✏️ تعديل أرقام مربي الصفوف</h3><button class="close-btn" onclick="closeM('editModal')">✕</button></div>
+    <div id="editBox"></div>
+    <button class="act-btn btn-wa" onclick="saveEdit()">💾 حفظ التعديلات</button>
+    <button class="act-btn" style="background:#334155" onclick="copyCode()">📋 نسخ الكود لتثبيته في GitHub</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="admModal" onclick="if(event.target===this)closeM('admModal')">
+  <div class="modal">
+    <div class="m-head"><h3>⚙️ إدارة موظفي الدعم الفني</h3><button class="close-btn" onclick="closeM('admModal')">✕</button></div>
+    <div id="admList"></div>
+    <div class="adm-form">
+      <input type="text" id="sName" placeholder="اسم الموظف">
+      <input type="tel" id="sPhone" placeholder="رقم الواتساب (مثال: 970599000000)">
+      <button class="act-btn btn-moodle" onclick="addStaff()">➕ إضافة موظف</button>
+      <button class="act-btn btn-class" onclick="openEdit()">✏️ تعديل أرقام مربي الصفوف</button>
+      <button class="act-btn" style="background:#334155" onclick="changePin()">🔑 تغيير الرمز السري</button>
+      <button class="act-btn btn-wa" onclick="copyCode()">📋 نسخ الكود لتثبيته في GitHub</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const P="https://";
+const C={school:"مدرسة ذكور غزة الجديدة الإعدادية أ",moodle:P+"moodle.unrwa.org",emis:P+"emis.unrwa.org/Result/Studentsresult"};
+document.getElementById("unrwaLogo").src=P+"emis.unrwa.org/assets/img/logo.png";
+
+const DEFAULT_STAFF=[{name:"أ. إبراهيم مهدي",phone:"970599565352"},{name:"أ. أحمد أبو سلمية",phone:"972597550139"}];
+const DEFAULT_HOMEROOM=[["الخامس",[["عبد الله أبو عمرو","972592724355"],["محمد رفيق بعلوشة","972599327856"],["أحمد أبو سلمية","972597550139"],["خالد أبو الحاج","970592820113"],["محمود العايدي","972599540083"]]],["السادس",[["منذر الشامي","970599449055"],["أيمن المسحال","972567779938"],["محمد نبيل الحلبي","972598442486"],["عمر أبو سمعان","972593807031"],["محمد نبيل الحلبي","972598442486"]]],["السابع",[["سامي أبو هلال","972599301035"],["نور علي عليوة","972599913772"],["عطا الشنتف","972597063273"]]],["الثامن",[["أحمد أبو زعيتر","972592548108"],["أحمد أبو زعيتر","972592548108"],["أيمن أبو دان","972599020155"],["أحمد نصار","972599566505"]]],["التاسع",[["نائل الخواجة","972599733160"],["أيمن أبو دان","972599020155"],["نائل الخواجة","972599733160"]]]];
+const DEFAULT_PRINCIPAL=["أحمد لبد","972599493597"];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let STAFF=DEFAULT_STAFF.slice();
+try{const x=JSON.parse(store.get("moodle_staff"));if(Array.isArray(x)&&x.length)STAFF=x;}catch(e){}
+let PIN=store.get("moodle_pin")||"2026";
+let HOMEROOM=JSON.parse(JSON.stringify(DEFAULT_HOMEROOM));
+let PRINCIPAL=DEFAULT_PRINCIPAL.slice();
+// التعديل المحلي يبقى ما دام الرقم المنشور لنفس الخانة لم يتغير
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+try{const x=JSON.parse(store.get("moodle_contacts"));
+  HOMEROOM.forEach(([g,list],i)=>list.forEach((d,n)=>{if(same(x.base[i][1][n],d))list[n]=x.rooms[i][1][n];}));
+  if(same(x.basePrincipal,DEFAULT_PRINCIPAL))PRINCIPAL=x.principal;
+}catch(e){}
+
+const DATA=[
+{id:"app",title:"📱 خطوات تسجيل الدخول لتطبيق مودل (Moodle)",keys:["تطبيق","تنزيل","هاتف","جوال","اتصل بموقعك","اول مرة"],ans:`<b>خطوات تسجيل الدخول لتطبيق مودل الأونروا (Moodle) للطلاب 🎓</b><br><br>أولياء الأمور والطلاب الكرام، للدخول إلى المنصة التعليمية عبر الهاتف يرجى اتباع الخطوات التالية بدقة:<br><br>1️⃣ <b>تنزيل التطبيق:</b> حمّل تطبيق Moodle من متجر التطبيقات (Google Play أو App Store).<br>2️⃣ <b>ربط الموقع:</b> افتح التطبيق وانسخ الرابط التالي في خانة تحديد الموقع:<div class="url-box">${C.moodle}</div>ثم اضغط على <b>"اتصل بموقعك"</b>.<br>3️⃣ <b>اسم المستخدم:</b> اكتب رقم هوية الطالب (بالأرقام الإنجليزية).<br>4️⃣ <b>كلمة المرور:</b> اكتب الرمز <b dir="ltr">St@</b> متبوعاً بسنة ميلاد الطالب (مثال: <b dir="ltr">St@2016</b>).<div class="warn">⚠️ <b>تنبيه هام عند الدخول لأول مرة:</b><br>سيطلب منك التطبيق تغيير كلمة المرور عبر 3 خانات:<br>• <b>الخانة الأولى:</b> كلمة المرور القديمة (الافتراضية).<br>• <b>الخانة الثانية:</b> كلمة مرور جديدة من اختيارك.<br>• <b>الخانة الثالثة:</b> تكرار كلمة المرور الجديدة للتأكيد.</div><br>مع تمنياتنا لجميع طلابنا بالتوفيق والنجاح 🌟`,btn:{t:"📋 نسخ رابط الموقع للتطبيق",copy:C.moodle}},
+{id:"web",title:"🌐 الدخول إلى حسابك على الويب (المتصفح)",keys:["ويب","متصفح","دخول","تسجيل","حساب","لينك","رابط"],ans:`<b>الدخول إلى حسابك على الويب:</b><br><br>1. افتح الرابط التالي من المتصفح:<div class="url-box">${C.moodle}</div>2. <b>اسم المستخدم أو الإيميل:</b> رقم الهوية.<br>3. <b>كلمة المرور:</b> كلمة المرور الخاصة بحساب الطالب، وإذا كانت أول مرة تدخل فهي <b dir="ltr">St@</b> متبوعة بسنة الميلاد (مثال: <b dir="ltr">St@2016</b>).<br>4. اضغط <b>«تسجيل الدخول»</b>.<br>إذا ظهرت لك رسالة خطأ، تأكد من الأرقام الإنجليزية وحالة الأحرف.`,btn:{t:"🚀 فتح منصة Moodle مباشرة",url:C.moodle}},
+{id:"wa",title:"💬 كيف أنضم إلى مجموعة الصف على الواتساب؟",keys:["واتساب","مجموعه","جروب","كروب","واتس","انضم","نتيجة","emis"],ans:`<b>الانضمام إلى مجموعة الواتساب الخاصة بصف الطالب:</b><br><br>1. اطلب من معلمك رابط مجموعة صفك وشعبتك.<br>2. للدخول إلى رابط الواتساب الخاص بمجموعة الطالب استخدم رابط نتيجة الطالب:<div class="url-box">${C.emis}</div>سجّل الدخول برقم الهوية وسنة الميلاد.<br>3. اضغط على الرابط واختر <b>«الانضمام إلى المجموعة»</b>.<br>4. تأكد أن رقم الجوال المسجل لك في المدرسة صحيح، فهو الذي تصلك عليه رسائل المدرسة.<br>أولياء الأمور يمكنهم الانضمام أيضاً. لا ترسل في المجموعة إلا ما يخص الدراسة.`,btn:{t:"🔗 فتح رابط نتيجة الطالب (EMIS)",url:C.emis}},
+{id:"pass",title:"🔒 نسيت كلمة مرور المودل",keys:["كلمه المرور","كلمة مرور","باسورد","نسيت","السر","مقفول","اعادة"],ans:`<b>نسيت كلمة المرور؟ لا تقلق، الحل بسيط:</b><br><br>1. حاول تذكّر كلمة المرور.<br>2. في حالة التعثّر تواصل مع مربي الصف أو معلم دعم المودل في المدرسة ليعيد لك كلمة المرور.<br>لا تعطِ كلمة مرورك لأي زميل.`},
+{id:"hw",title:"📝 كيف أسلّم الواجب على المودل؟",keys:["واجب","تسليم","اسلم","نشاط","ملف","صورة"],ans:`<b>تسليم الواجب على المودل:</b><br><br>1. ادخل إلى المادة ثم افتح نشاط الواجب <b dir="ltr">(Assignment)</b>.<br>2. اضغط <b>«إضافة تسليم»</b> <b dir="ltr">(Add submission)</b>.<br>3. ارفع الملف أو الصورة أو اكتب الإجابة، ثم اضغط <b>«حفظ التغييرات»</b>.<br>4. تأكد أن الحالة أصبحت <b>«تم التسليم»</b> <b dir="ltr">(Submitted)</b>.<br>انتبه للموعد النهائي الظاهر في صفحة الواجب.`},
+{id:"courses",title:"📚 لا تظهر لي المواد على المودل",keys:["مواد","المواد","مقرراتي","تظهر","فارغة","لوحة التحكم"],ans:`<b>لا تظهر لك المواد؟</b><br><br>1. تأكد أنك دخلت بحسابك أنت وليس حساب زميل.<br>2. من القائمة اختر <b>«لوحة التحكم»</b> أو <b>«مقرراتي»</b> <b dir="ltr">(My courses)</b>.<br>3. قم بتحديث الصفحة بالنزول إلى أسفل الشاشة كاملاً.<br>إن لم تجد مادة معينة، فغالباً لم تُسجَّل فيها بعد. أخبر معلم المادة أو معلم دعم المودل باسمك وصفك وشعبتك ليضيفوك.`},
+{id:"net",title:"⚡ انقطع الإنترنت وقت الاختبار",keys:["انترنت","النت","انقطع","فصل","اختبار","امتحان","علق"],ans:`لا تقلق عزيزي الطالب، حقك محفوظ بالكامل.<br>يرجى تزويدنا بـ <b>(اسم المادة)</b> التي كان فيها الاختبار، وسيتم التواصل مع الدعم الفني لحل المشكلة.`}
+];
+
+const chatBox=document.getElementById("chatBox"),input=document.getElementById("userInput");
+const timeNow=()=>new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+const copyTxt=(t,m)=>{
+  const ok=()=>alert(m||"تم النسخ!"), manual=()=>prompt("انسخ النص يدوياً:",t);
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,manual);else manual();
+};
+const openM=(id)=>document.getElementById(id).classList.add("open");
+const closeM=(id)=>document.getElementById(id).classList.remove("open");
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const cleanPhone=v=>{
+  let d=v.replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[^0-9]/g,"").replace(/^00/,"");
+  if(/^05[0-9]{8}$/.test(d))d="972"+d.slice(1);
+  return d;
+};
+
+function openEdit(){
+  const p=prompt("أدخل الرمز السري لتعديل الأرقام:");
+  if(p===null)return;
+  if(p!==PIN){alert("الرمز السري غير صحيح!");return;}
+  closeM("classModal"); closeM("admModal");
+  document.getElementById("editBox").innerHTML=`<div class="adm-form" style="margin-bottom:10px"><b>مدير المدرسة</b><input id="pName" value="${esc(PRINCIPAL[0])}"><input id="pPhone" type="tel" dir="ltr" value="${esc(PRINCIPAL[1])}"></div>`+HOMEROOM.map(([grade,list],g)=>
+    `<details class="grade"><summary>الصف ${grade} الأساسي</summary>`+list.map(([name,phone],n)=>
+      `<div class="adm-form ed-row" data-g="${g}" data-n="${n}"><b>الشعبة ${n+1}</b><input class="ed-name" value="${esc(name)}" placeholder="اسم المربي"><input class="ed-phone" type="tel" dir="ltr" value="${esc(phone)}" placeholder="972599000000"></div>`
+    ).join("")+`</details>`).join("");
+  openM("editModal");
+}
+
+function saveEdit(){
+  const next=JSON.parse(JSON.stringify(HOMEROOM));
+  for(const row of document.querySelectorAll(".ed-row")){
+    const g=+row.dataset.g, n=+row.dataset.n;
+    const name=row.querySelector(".ed-name").value.trim(), raw=row.querySelector(".ed-phone").value.trim(), phone=cleanPhone(raw);
+    if(raw&&(phone.length<11||phone.length>15)){alert("رقم غير صحيح: الصف "+next[g][0]+" شعبة "+(n+1));return;}
+    next[g][1][n]=[name,phone];
+  }
+  const boss=document.getElementById("pPhone").value.trim(), bossPhone=cleanPhone(boss);
+  if(bossPhone.length<11||bossPhone.length>15){alert("رقم المدير غير صحيح.");return;}
+  HOMEROOM=next; PRINCIPAL=[document.getElementById("pName").value.trim(),bossPhone];
+  store.set("moodle_contacts",JSON.stringify({base:DEFAULT_HOMEROOM,rooms:HOMEROOM,basePrincipal:DEFAULT_PRINCIPAL,principal:PRINCIPAL}));
+  closeM("editModal"); alert("تم الحفظ على هذا الجهاز.");
+}
+
+// نص رسالة الواتساب مع خانات يعبّئها ولي الأمر
+const waText=(name,topic,cls)=>[
+  "السلام عليكم "+name+"، أرجو المساعدة بخصوص: "+(topic||"استفسار عام"),
+  "",
+  "1. اسم الطالب رباعياً: ",
+  "2. الصف والشعبة: "+(cls||""),
+  "3. رقم الهوية وسنة الميلاد: ",
+  "4. توضيح المشكلة (أو إرفاق صورة للشاشة): "
+].join("\n");
+
+function openBoss(topic){
+  const msg=waText("أ. "+PRINCIPAL[0],topic);
+  window.open(P+"wa.me/"+PRINCIPAL[1]+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+function openClass(topic){
+  document.getElementById("classBox").innerHTML=HOMEROOM.map(([grade,list])=>
+    `<details class="grade"><summary>الصف ${grade} الأساسي</summary>`+list.map(([name,phone],n)=>{
+      const info=`<div><h4>الشعبة ${n+1}</h4><span>أ. ${esc(name)}</span></div>`;
+      if(!phone)return `<div class="st-card off">${info}<small>الرقم غير متوفر</small></div>`;
+      const msg=waText("أ. "+name,topic,grade+" / "+(n+1));
+      return `<a class="st-card" target="_blank" href="${P}wa.me/${phone}?text=${encodeURIComponent(msg)}">${info}<span class="st-wa">💬 مراسلة</span></a>`;
+    }).join("")+`</details>`).join("");
+  openM("classModal");
+}
+
+function openSup(topic){
+  const box=document.getElementById("staffBox"); box.innerHTML="";
+  STAFF.forEach(s=>{
+    const ph=s.phone.replace(/[^0-9]/g,"");
+    const u=P+"wa.me/"+ph+"?text="+encodeURIComponent(waText(s.name,topic));
+    box.innerHTML+=`<a href="${u}" target="_blank" class="st-card"><div><h4>${s.name}</h4><p>+${ph}</p></div><span class="st-wa">💬 مراسلة</span></a>`;
+  });
+  openM("supModal");
+}
+
+function openAdmin(){
+  const p=prompt("أدخل الرمز السري للإعدادات:");
+  if(p===PIN){renderAdm();openM("admModal");}
+  else if(p!==null)alert("الرمز السري غير صحيح!");
+}
+
+function renderAdm(){
+  const box=document.getElementById("admList"); box.innerHTML="";
+  STAFF.forEach((s,i)=>{
+    box.innerHTML+=`<div class="adm-item"><div><b>${s.name}</b><br><small dir="ltr">+${s.phone}</small></div><button class="del-btn" onclick="delStaff(${i})">حذف</button></div>`;
+  });
+}
+
+function addStaff(){
+  const name=document.getElementById("sName").value.trim();
+  const phone=document.getElementById("sPhone").value.replace(/[^0-9]/g,"");
+  if(!name||phone.length<9){alert("أدخل الاسم والرقم بالصيغة الدولية.");return;}
+  STAFF.push({name,phone}); store.set("moodle_staff",JSON.stringify(STAFF));
+  document.getElementById("sName").value=""; document.getElementById("sPhone").value=""; renderAdm();
+}
+
+function delStaff(i){
+  if(STAFF.length<=1){alert("يجب بقاء موظف واحد على الأقل.");return;}
+  STAFF.splice(i,1); store.set("moodle_staff",JSON.stringify(STAFF)); renderAdm();
+}
+
+function changePin(){
+  const np=prompt("أدخل الرمز السري الجديد:");
+  if(np&&np.trim().length>=3){PIN=np.trim();store.set("moodle_pin",PIN);alert("تم التغيير!");}
+}
+
+function copyCode(){copyTxt("const DEFAULT_STAFF="+JSON.stringify(STAFF)+";\nconst DEFAULT_HOMEROOM="+JSON.stringify(HOMEROOM)+";\nconst DEFAULT_PRINCIPAL="+JSON.stringify(PRINCIPAL)+";","تم نسخ الكود!");}
+
+function addMsg(html,type){
+  const d=document.createElement("div"); d.className="msg "+type;
+  d.innerHTML=html+'<span class="time">'+timeNow()+'</span>';
+  chatBox.appendChild(d); chatBox.scrollTop=chatBox.scrollHeight;
+}
+
+function showWelcome(){
+  chatBox.innerHTML=""; let btns='<div class="menu-grid">';
+  DATA.forEach(i=>{btns+='<button class="opt-btn" onclick="askId(\''+i.id+'\')"><span>'+i.title+'</span><b>‹</b></button>';});
+  btns+='</div><button class="act-btn btn-wa" onclick="openSup()">💬 التواصل مع الدعم الفني عبر الواتس</button><button class="act-btn btn-class" onclick="openClass()">👨‍🏫 التواصل مع مربي الصف عبر الواتس</button><button class="act-btn btn-boss" onclick="openBoss()">🏫 التواصل مع مدير المدرسة</button>';
+  addMsg('<div class="menu-title">✨ اختر الخدمة أو الاستفسار المطلوب:</div>'+btns,"bot welcome");
+  chatBox.scrollTop=0;
+}
+
+function formatAns(i){
+  let h=i.ans;
+  if(i.btn){
+    if(i.btn.copy) h+='<button class="act-btn btn-moodle" onclick="copyTxt(\''+i.btn.copy+'\',\'تم نسخ الرابط!\')">'+i.btn.t+'</button>';
+    else if(i.btn.url) h+='<a href="'+i.btn.url+'" target="_blank" class="act-btn btn-moodle">'+i.btn.t+'</a>';
+  }
+  h+='<button class="act-btn btn-wa" onclick="openSup(\''+i.title.replace(/'/g,"")+'\')">💬 التواصل مع الدعم الفني عبر الواتس</button>';
+  h+='<button class="act-btn btn-class" onclick="openClass(\''+i.title.replace(/'/g,"")+'\')">👨‍🏫 التواصل مع مربي الصف عبر الواتس</button>';
+  h+='<button class="act-btn btn-boss" onclick="openBoss(\''+i.title.replace(/'/g,"")+'\')">🏫 التواصل مع مدير المدرسة</button>';
+  return h;
+}
+
+function askId(id){const i=DATA.find(x=>x.id===id);if(!i)return;addMsg(i.title,"user");setTimeout(()=>addMsg(formatAns(i),"bot"),250);}
+
+function sendMsg(){
+  const txt=input.value.trim(); if(!txt)return;
+  addMsg(txt.replace(/</g,"&lt;"),"user"); input.value="";
+  const clean=v=>v.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  const norm=clean(txt);
+  let best=null,max=0;
+  DATA.forEach(i=>{let s=0;i.keys.forEach(k=>{if(norm.includes(clean(k)))s++;});if(s>max){max=s;best=i;}});
+  setTimeout(()=>{
+    if(best)addMsg(formatAns(best),"bot");
+    else addMsg('لم أجد إجابة مطابقة لسؤالك 🤖.<br><br>اختر من زر <b>(🔄 القائمة)</b> بالأعلى، أو تواصل مباشرة مع الدعم الفني عبر الواتس:<button class="act-btn btn-wa" onclick="openSup(\''+txt.replace(/['"\\<>&]/g,"")+'\')">💬 التواصل مع الدعم الفني عبر الواتس</button><button class="act-btn btn-class" onclick="openClass()">👨‍🏫 التواصل مع مربي الصف عبر الواتس</button><button class="act-btn btn-boss" onclick="openBoss()">🏫 التواصل مع مدير المدرسة</button>',"bot");
+  },300);
+}
+
+function shareApp(){const u=window.location.href;if(navigator.share)navigator.share({title:document.title,url:u});else copyTxt(u,"تم نسخ الرابط!");}
+window.onload=showWelcome;
+</script>
+</body>
+</html>
