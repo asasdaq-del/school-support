@@ -6,11 +6,7 @@
 <title>داعم مودل وأولياء الأمور - مدرسة ذكور غزة الجديدة الإعدادية أ</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{
-  --unrwa:#0072bc; --unrwa-d:#00538a;
-  --pl:#f0f9ff; --txt:#0f172a; --mut:#64748b;
-  --wa:#16a34a; --bdr:#e2e8f0;
-}
+:root{--unrwa:#0072bc;--unrwa-d:#00538a;--pl:#f0f9ff;--txt:#0f172a;--mut:#64748b;--wa:#16a34a;--bdr:#e2e8f0}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(135deg,#bae6fd 0%,#e0f2fe 50%,#f1f5f9 100%);color:var(--txt);display:flex;justify-content:center;height:100dvh;overflow:hidden}
 .app{width:100%;max-width:560px;background:#fff;display:flex;flex-direction:column;height:100%;box-shadow:0 25px 50px -12px rgba(0,114,188,.22);position:relative}
@@ -121,6 +117,7 @@ body{background:linear-gradient(135deg,#bae6fd 0%,#e0f2fe 50%,#f1f5f9 100%);colo
     <div class="admin-form">
       <input type="text" id="newStaffName" placeholder="اسم الموظف (مثال: أ. محمد أحمد)">
       <input type="tel" id="newStaffPhone" placeholder="رقم الواتساب بالصيغة الدولية (مثال: 970599000000)">
+      <button class="act-btn btn-moodle" onclick="addStaff()">➕ إضافة موظف للقائمة</button>
 {id:"web_login",title:"🌐 الدخول إلى حسابك على الويب (المتصفح)",keys:["ويب","متصفح","دخول","تسجيل","حساب","لينك","رابط"],ans:`<b>الدخول إلى حسابك على الويب:</b><br><br>1. افتح الرابط التالي من المتصفح:<div class="url-box">${C.moodle}</div>2. <b>اسم المستخدم أو الإيميل:</b> رقم الهوية.<br>3. <b>كلمة المرور:</b> كلمة المرور الخاصة بحساب الطالب، وإذا كانت أول مرة تدخل فهي <b dir="ltr">St@</b> متبوعة بسنة الميلاد (مثال: <b dir="ltr">St@2016</b>).<br>4. اضغط <b>«تسجيل الدخول»</b>.<br>إذا ظهرت لك رسالة خطأ، تأكد من الأرقام الإنجليزية وحالة الأحرف.`,extraBtn:{text:"🚀 فتح منصة Moodle مباشرة",url:C.moodle}},
 {id:"whatsapp",title:"💬 كيف أنضم إلى مجموعة الصف على الواتساب؟",keys:["واتساب","مجموعه","جروب","كروب","واتس","انضم","نتيجة","emis"],ans:`<b>الانضمام إلى مجموعة الواتساب الخاصة بصف الطالب:</b><br><br>1. اطلب من معلمك رابط مجموعة صفك وشعبتك.<br>2. للدخول إلى رابط الواتساب الخاص بمجموعة الطالب استخدم رابط نتيجة الطالب:<div class="url-box">${C.emis}</div>سجّل الدخول برقم الهوية وسنة الميلاد.<br>3. اضغط على الرابط واختر <b>«الانضمام إلى المجموعة»</b>.<br>4. تأكد أن رقم الجوال المسجل لك في المدرسة صحيح، فهو الذي تصلك عليه رسائل المدرسة.<br>أولياء الأمور يمكنهم الانضمام أيضاً. لا ترسل في المجموعة إلا ما يخص الدراسة.`,extraBtn:{text:"🔗 فتح رابط نتيجة الطالب (EMIS)",url:C.emis}},
 {id:"password",title:"🔒 نسيت كلمة مرور المودل",keys:["كلمه المرور","كلمة مرور","باسورد","نسيت","السر","مقفول","اعادة"],ans:`<b>نسيت كلمة المرور؟ لا تقلق، الحل بسيط:</b><br><br>1. حاول تذكّر كلمة المرور.<br>2. في حالة التعثّر تواصل مع مربي الصف أو معلم دعم المودل في المدرسة ليعيد لك كلمة المرور.<br>لا تعطِ كلمة مرورك لأي زميل.`},
@@ -214,7 +211,24 @@ function formatAns(i){
 }
 
 function askId(id){const i=DATA.find(x=>x.id===id);if(!i)return;addMsg(i.title,"user");setTimeout(()=>addMsg(formatAns(i),"bot"),250);}
-function sendMsg(){const txt=input.value.trim();if(!txt)return;addMsg(txt.replace(/</g,"&lt;"),"user");input.value="";const norm=txt.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');let best=null,max=0;DATA.forEach(i=>{let s=0;i.keys.forEach(k=>{if(norm.includes(k))s++;});if(s>max){max=s;best=i;}});setTimeout(()=>{if(best)addMsg(formatAns(best),"bot");else{const safeTxt=txt.replace(/'/g,"");addMsg('لم أجد إجابة مطابقة لسؤالك 🤖.<br><br>اختر من زر <b>(🔄 القائمة)</b> بالأعلى، أو تواصل مباشرة مع الدعم الفني عبر الواتس:<button class="act-btn btn-wa" onclick="openSupportModal(\''+safeTxt+'\')">💬 التواصل مع الدعم الفني عبر الواتس</button>',"bot");}},300);}
+
+function sendMsg(){
+  const txt=input.value.trim();
+  if(!txt)return;
+  addMsg(txt.replace(/</g,"&lt;"),"user");
+  input.value="";
+  const norm=txt.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  let best=null,max=0;
+  DATA.forEach(i=>{let s=0;i.keys.forEach(k=>{if(norm.includes(k))s++;});if(s>max){max=s;best=i;}});
+  setTimeout(()=>{
+    if(best)addMsg(formatAns(best),"bot");
+    else{
+      const safeTxt=txt.replace(/'/g,"");
+      addMsg('لم أجد إجابة مطابقة لسؤالك 🤖.<br><br>اختر من زر <b>(🔄 القائمة)</b> بالأعلى، أو تواصل مباشرة مع الدعم الفني عبر الواتس:<button class="act-btn btn-wa" onclick="openSupportModal(\''+safeTxt+'\')">💬 التواصل مع الدعم الفني عبر الواتس</button>',"bot");
+    }
+  },300);
+}
+
 function shareApp(){const u=window.location.href;if(navigator.share)navigator.share({title:document.title,url:u});else copyText(u,"تم نسخ رابط البوابة لمشاركته!");}
 window.onload=showWelcome;
 </script>
