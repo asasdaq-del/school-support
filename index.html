@@ -23,16 +23,20 @@ body{background:linear-gradient(135deg,#cbd5e1 0%,#f1f5f9 100%);color:var(--txt)
 .chip{background:#f8fafc;border:1px solid #cbd5e1;color:var(--pd);padding:7px 14px;border-radius:50px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
 .chip:hover,.chip:active{background:var(--p);color:#fff;border-color:var(--p)}
 .chat-box{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;background:#f8fafc}
-.msg{max-width:88%;padding:13px 16px;border-radius:18px;font-size:14.5px;line-height:1.65;word-wrap:break-word}
+.msg{max-width:90%;padding:13px 16px;border-radius:18px;font-size:14.5px;line-height:1.65;word-wrap:break-word}
 .bot{background:#fff;color:var(--txt);align-self:flex-start;border-bottom-right-radius:4px;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(15,23,42,.04)}
 .user{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
 .time{display:block;font-size:10.5px;margin-top:6px;opacity:.65;text-align:left}
 .menu-grid{display:grid;gap:8px;margin-top:12px}
 .opt-btn{background:linear-gradient(to left,#f0fdfa,#fff);border:1px solid #99f6e4;color:var(--pd);padding:11px 14px;border-radius:12px;text-align:right;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
 .opt-btn:hover,.opt-btn:active{background:var(--p);color:#fff;border-color:var(--p)}
-.act-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px 15px;border-radius:11px;text-decoration:none;font-size:13.5px;font-weight:700;width:100%;color:#fff}
-.btn-moodle{background:linear-gradient(135deg,#0284c7,#0369a1)}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.act-btn{flex:1;min-width:130px;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;border:none;cursor:pointer}
+.btn-moodle{background:linear-gradient(135deg,#0284c7,#0369a1);width:100%;margin-top:8px}
+.btn-copy{background:linear-gradient(135deg,#334155,#1e293b)}
 .btn-wa{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.url-box{background:#f1f5f9;border:1px dashed #0284c7;padding:8px 10px;border-radius:8px;font-family:monospace;font-size:12.5px;color:#0369a1;margin:8px 0;text-align:center;direction:ltr;user-select:all;word-break:break-all}
+.warn-box{background:#fefce8;border-right:3px solid #eab308;padding:9px 11px;border-radius:8px;margin-top:10px;font-size:13.5px;color:#713f12}
 .input-area{padding:10px 12px;background:#fff;border-top:1px solid var(--bdr);display:flex;gap:8px;align-items:center}
 .input-area input{flex:1;padding:12px 16px;border:1.5px solid #cbd5e1;border-radius:50px;font-size:14px;outline:none;background:#f8fafc}
 .send-btn{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border:none;cursor:pointer;font-size:18px;flex-shrink:0}
@@ -55,40 +59,53 @@ body{background:linear-gradient(135deg,#cbd5e1 0%,#f1f5f9 100%);color:var(--txt)
     </div>
   </div>
   <div class="quick-bar">
-    <button class="chip" onclick="askId('login')">🔑 طريقة الدخول</button>
+    <button class="chip" onclick="askId('app_login')">📱 تطبيق المودل</button>
+    <button class="chip" onclick="askId('web_login')">🌐 الدخول عبر الويب</button>
+    <button class="chip" onclick="askId('whatsapp')">💬 مجموعة الواتساب</button>
     <button class="chip" onclick="askId('password')">🔒 نسيت كلمة المرور</button>
-    <button class="chip" onclick="askId('link')">🌐 رابط المنصة</button>
-    <button class="chip" onclick="askId('whatsapp')">💬 مجموعات الواتساب</button>
-    <button class="chip" onclick="askId('exams')">📝 الاختبارات</button>
-    <button class="chip" onclick="askId('support')">📞 الدعم الفني</button>
+    <button class="chip" onclick="askId('assignment')">📝 تسليم الواجب</button>
+    <button class="chip" onclick="askId('courses')">📚 لا تظهر المواد</button>
+    <button class="chip" onclick="askId('net')">⚡ انقطع الإنترنت</button>
+    <button class="chip" onclick="askId('welcome_data')">👋 ترحيب وطلب البيانات</button>
   </div>
   <div class="chat-box" id="chatBox"></div>
   <div class="input-area">
-    <input type="text" id="userInput" placeholder="اكتب استفسارك هنا..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <input type="text" id="userInput" placeholder="اكتب سؤال الطالب أو ولي الأمر هنا..." onkeypress="if(event.key==='Enter')sendMsg()">
     <button class="send-btn" onclick="sendMsg()">➤</button>
   </div>
-  <div class="credit">إعداد: أ. إبراهيم مهدي | الدعم الفني لمنصة Moodle</div>
+  <div class="credit">إعداد: أ. إبراهيم مهدي | مدرسة ذكور غزة الجديدة الإعدادية أ</div>
 </div>
 <script>
-const C={school:"مدرسة ذكور غزة الجديدة الإعدادية أ",url:"https://unrwa.org",wa:"972599565352"};
+const C={school:"مدرسة ذكور غزة الجديدة الإعدادية أ",moodle:"https://moodle.unrwa.org",emis:"https://unrwa.org",wa:"972599565352"};
 const waLink=(t)=>"https://wa.me"+C.wa+"?text="+encodeURIComponent(t);
 const DATA=[
-{id:"login",title:"🔑 طريقة الدخول إلى منصة Moodle",keys:["دخول","تسجيل","افتح","حساب","اسم المستخدم","هويه","طريقه","كيف","ادخل"],ans:"للدخول إلى حساب الطالب على منصة <b>Moodle</b>:<br><br>1️⃣ افتح رابط المنصة بالأسفل.<br>2️⃣ في خانة <b>اسم المستخدم (Username)</b>: اكتب رقم هوية الطالب (9 أرقام).<br>3️⃣ في خانة <b>كلمة المرور (Password)</b>: اكتب كلمة المرور الخاصة بالطالب.<br>4️⃣ اضغط على <b>تسجيل الدخول (Log in)</b>.",btnText:"🌐 فتح منصة Moodle الآن",btnUrl:C.url,btnClass:"btn-moodle"},
-{id:"password",title:"🔒 نسيت كلمة المرور أو لا تعمل",keys:["كلمه المرور","باسورد","السر","نسيت","مقفول","خطا","تغيير","استعاده","رمز"],ans:"إذا نسيت كلمة المرور:<br><br>• تأكد من تحويل لوحة المفاتيح إلى <b>اللغة الإنجليزية</b>.<br>• اكتب رقم الهوية بدون مسافات.<br>• لإعادة تعيين كلمة المرور، راسلنا عبر واتساب مع إرسال <b>(اسم الطالب رباعي + رقم الهوية + الصف والشعبة)</b>.",btnText:"💬 طلب إعادة تعيين كلمة المرور",btnUrl:waLink("السلام عليكم، أرجو إعادة تعيين كلمة مرور المودل للطالب:\nالاسم رباعي:\nرقم الهوية:\nالصف والشعبة:"),btnClass:"btn-wa"},
-{id:"link",title:"🌐 رابط منصة Moodle الرسمي",keys:["رابط","موقع","لينك","صفحه","عنوان"],ans:"يمكنك الدخول مباشرة إلى منصة <b>Moodle</b> عبر الرابط الرسمي المعتمد من الأونروا:",btnText:"🚀 الانتقال إلى منصة Moodle",btnUrl:C.url,btnClass:"btn-moodle"},
-{id:"whatsapp",title:"💬 الانضمام لمجموعات الواتساب",keys:["واتساب","مجموعه","جروب","كروب","واتس","اضافه","رقم"],ans:"لإضافة رقم ولي الأمر لمجموعة الواتساب الخاصة بصف وشعبة ابنكم، يرجى إرسال:<br><br>1️⃣ <b>اسم الطالب رباعي</b>.<br>2️⃣ <b>الصف والشعبة</b>.<br>3️⃣ <b>رقم الجوال</b>.",btnText:"📲 إرسال البيانات للانضمام",btnUrl:waLink("السلام عليكم، أرجو إضافة رقمي لمجموعة الواتساب:\nاسم الطالب رباعي:\nالصف والشعبة:"),btnClass:"btn-wa"},
-{id:"exams",title:"📝 حل الاختبارات الشهرية والواجبات",keys:["اختبار","امتحان","واجب","نشاط","حل","درجه","علامه","تقييم","شهري"],ans:"لحل الاختبارات على المنصة:<br><br>1️⃣ بعد الدخول اختر <b>المادة الدراسية</b>.<br>2️⃣ اضغط على أيقونة الاختبار أو الواجب.<br>3️⃣ اختر <b>محاولة أداء الاختبار الآن</b>.<br>4️⃣ بعد الإجابة اضغط <b>تسليم الكل وإنهاء</b> لحفظ العلامة.",btnText:"🌐 الدخول لحل الاختبارات",btnUrl:C.url,btnClass:"btn-moodle"},
-{id:"edit",title:"✏️ تعديل اسم الطالب أو الشعبة أو الجوال",keys:["تعديل","تحديث","نقل","شعبه","غلط","اسم","بيانات"],ans:"في حال وجود خطأ في بيانات الطالب أو تم نقله لشعبة أخرى، تواصل معنا لتحديث البيانات:",btnText:"📝 طلب تحديث البيانات",btnUrl:waLink("السلام عليكم، أود تحديث بيانات الطالب:\nالاسم:\nرقم الهوية:\nالتعديل المطلوب:"),btnClass:"btn-wa"},
-{id:"support",title:"📞 التحدث مع مسؤول الدعم الفني",keys:["مساعده","دعم","تواصل","مشكله","استفسار","ابراهيم","مدير","معلم"],ans:"يسعدنا خدمتكم والرد على استفساراتكم في <b>"+C.school+"</b> عبر واتساب:",btnText:"💬 مراسلة الدعم الفني",btnUrl:waLink("السلام عليكم، لدي استفسار بخصوص منصة Moodle:"),btnClass:"btn-wa"}
+{id:"app_login",title:"📱 خطوات تسجيل الدخول لتطبيق مودل (Moodle)",keys:["تطبيق","تنزيل","هاتف","جوال","اتصل بموقعك","اول مرة"],ans:`<b>خطوات تسجيل الدخول لتطبيق مودل الأونروا (Moodle) للطلاب 🎓</b><br><br>أولياء الأمور والطلاب الكرام، للدخول إلى المنصة التعليمية عبر الهاتف يرجى اتباع الخطوات التالية بدقة:<br><br>1️⃣ <b>تنزيل التطبيق:</b> حمّل تطبيق Moodle من متجر التطبيقات (Google Play أو App Store).<br>2️⃣ <b>ربط الموقع:</b> افتح التطبيق وانسخ الرابط التالي في خانة تحديد الموقع:<div class="url-box">${C.moodle}</div>ثم اضغط على <b>"اتصل بموقعك"</b>.<br>3️⃣ <b>اسم المستخدم:</b> اكتب رقم هوية الطالب (بالأرقام الإنجليزية).<br>4️⃣ <b>كلمة المرور:</b> اكتب الرمز <b dir="ltr">St@</b> متبوعاً بسنة ميلاد الطالب (مثال: <b dir="ltr">St@2016</b>).<div class="warn-box">⚠️ <b>تنبيه هام عند الدخول لأول مرة:</b><br>سيطلب منك التطبيق تغيير كلمة المرور عبر 3 خانات:<br>• <b>الخانة الأولى:</b> كلمة المرور القديمة (الافتراضية).<br>• <b>الخانة الثانية:</b> كلمة مرور جديدة من اختيارك.<br>• <b>الخانة الثالثة:</b> تكرار كلمة المرور الجديدة للتأكيد.</div><br>مع تمنياتنا لجميع طلابنا بالتوفيق والنجاح 🌟`,extraBtn:{text:"📋 نسخ رابط الموقع للتطبيق",copy:C.moodle}},
+{id:"web_login",title:"🌐 الدخول إلى حسابك على الويب (المتصفح)",keys:["ويب","متصفح","دخول","تسجيل","حساب","لينك","رابط"],ans:`<b>الدخول إلى حسابك على الويب:</b><br><br>1. افتح الرابط التالي من المتصفح:<div class="url-box">${C.moodle}</div>2. <b>اسم المستخدم أو الإيميل:</b> رقم الهوية.<br>3. <b>كلمة المرور:</b> كلمة المرور الخاصة بحساب الطالب، وإذا كانت أول مرة تدخل فهي <b dir="ltr">St@</b> متبوعة بسنة الميلاد (مثال: <b dir="ltr">St@2016</b>).<br>4. اضغط <b>«تسجيل الدخول»</b>.<br>إذا ظهرت لك رسالة خطأ، تأكد من الأرقام الإنجليزية وحالة الأحرف.`,extraBtn:{text:"🚀 فتح منصة Moodle مباشرة",url:C.moodle}},
+{id:"whatsapp",title:"💬 كيف أنضم إلى مجموعة الصف على الواتساب؟",keys:["واتساب","مجموعه","جروب","كروب","واتس","انضم","نتيجة","emis"],ans:`<b>الانضمام إلى مجموعة الواتساب الخاصة بصف الطالب:</b><br><br>1. اطلب من معلمك رابط مجموعة صفك وشعبتك.<br>2. للدخول إلى رابط الواتساب الخاص بمجموعة الطالب استخدم رابط نتيجة الطالب:<div class="url-box">${C.emis}</div>سجّل الدخول برقم الهوية وسنة الميلاد.<br>3. اضغط على الرابط واختر <b>«الانضمام إلى المجموعة»</b>.<br>4. تأكد أن رقم الجوال المسجل لك في المدرسة صحيح، فهو الذي تصلك عليه رسائل المدرسة.<br>أولياء الأمور يمكنهم الانضمام أيضاً. لا ترسل في المجموعة إلا ما يخص الدراسة.`,extraBtn:{text:"🔗 فتح رابط نتيجة الطالب (EMIS)",url:C.emis}},
+{id:"password",title:"🔒 نسيت كلمة مرور المودل",keys:["كلمه المرور","كلمة مرور","باسورد","نسيت","السر","مقفول","اعادة"],ans:`<b>نسيت كلمة المرور؟ لا تقلق، الحل بسيط:</b><br><br>1. حاول تذكّر كلمة المرور.<br>2. في حالة التعثّر تواصل مع مربي الصف أو معلم دعم المودل في المدرسة ليعيد لك كلمة المرور.<br>لا تعطِ كلمة مرورك لأي زميل.`},
+{id:"assignment",title:"📝 كيف أسلّم الواجب على المودل؟",keys:["واجب","تسليم","اسلم","نشاط","ملف","صورة","assignment"],ans:`<b>تسليم الواجب على المودل:</b><br><br>1. ادخل إلى المادة ثم افتح نشاط الواجب <b dir="ltr">(Assignment)</b>.<br>2. اضغط <b>«إضافة تسليم»</b> <b dir="ltr">(Add submission)</b>.<br>3. ارفع الملف أو الصورة أو اكتب الإجابة، ثم اضغط <b>«حفظ التغييرات»</b>.<br>4. تأكد أن الحالة أصبحت <b>«تم التسليم»</b> <b dir="ltr">(Submitted)</b>.<br>انتبه للموعد النهائي الظاهر في صفحة الواجب.`},
+{id:"courses",title:"📚 لا تظهر لي المواد على المودل",keys:["مواد","المواد","مقرراتي","تظهر","فارغة","لوحة التحكم"],ans:`<b>لا تظهر لك المواد؟</b><br><br>1. تأكد أنك دخلت بحسابك أنت وليس حساب زميل.<br>2. من القائمة اختر <b>«لوحة التحكم»</b> أو <b>«مقرراتي»</b> <b dir="ltr">(My courses)</b>.<br>3. قم بتحديث الصفحة بالنزول إلى أسفل الشاشة كاملاً.<br>إن لم تجد مادة معينة، فغالباً لم تُسجَّل فيها بعد. أخبر معلم المادة أو معلم دعم المودل باسمك وصفك وشعبتك ليضيفوك.`},
+{id:"net",title:"⚡ انقطع الإنترنت وقت الاختبار",keys:["انترنت","النت","انقطع","فصل","اختبار","امتحان","علق"],ans:`لا تقلق عزيزي الطالب، حقك محفوظ بالكامل.<br>يرجى تزويدنا بـ <b>(اسم المادة)</b> التي كان فيها الاختبار، وسيتم التواصل مع الدعم الفني لحل المشكلة.`},
+{id:"welcome_data",title:"👋 ترحيب وطلب البيانات (للدعم السريع)",keys:["ترحيب","بيانات","دعم","مساعدة","تواصل","مشكلة","ابراهيم"],ans:`أهلاً بك عزيزي الطالب/ولي الأمر في الدعم الفني لمنصة مودل (<b>${C.school}</b>) 👋<br>لكي نتمكن من خدمتك بأسرع وقت، يرجى إرسال البيانات التالية في رسالة واحدة:<br><br>1. اسم الطالب رباعياً.<br>2. الصف والشعبة.<br>3. رقم الهوية وسنة الميلاد.<br>4. توضيح المشكلة (أو إرسال صورة للشاشة التي تظهر لك).<br>سيتم الرد عليك وحل المشكلة في أقرب وقت ممكن.`}
 ];
 const chatBox=document.getElementById("chatBox"),input=document.getElementById("userInput");
 const timeNow=()=>new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+function copyText(txt,msg){navigator.clipboard.writeText(txt);alert(msg||"تم النسخ بنجاح!");}
 function addMsg(html,type){const d=document.createElement("div");d.className="msg "+type;d.innerHTML=html+'<span class="time">'+timeNow()+'</span>';chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight;}
 function showWelcome(){chatBox.innerHTML="";let btns='<div class="menu-grid">';DATA.forEach(i=>{btns+='<button class="opt-btn" onclick="askId(\''+i.id+'\')"><span>'+i.title+'</span><span>⬅️</span></button>';});btns+='</div>';addMsg('أهلاً بك ولي الأمر الكريم في <b>المساعد الذكي لمدرسة ذكور غزة الجديدة الإعدادية أ</b> 👋<br><br>اكتب استفسارك في الأسفل أو اختر من القائمة:'+btns,"bot");}
-const formatAns=(i)=>i.ans+(i.btnText?'<a href="'+i.btnUrl+'" target="_blank" class="act-btn '+i.btnClass+'">'+i.btnText+'</a>':"");
+function formatAns(i){
+  let h=i.ans;
+  if(i.extraBtn){
+    if(i.extraBtn.copy) h+='<button class="act-btn btn-moodle" onclick="copyText(\''+i.extraBtn.copy+'\',\'تم نسخ الرابط لتطبيق المودل!\')">'+i.extraBtn.text+'</button>';
+    else if(i.extraBtn.url) h+='<a href="'+i.extraBtn.url+'" target="_blank" class="act-btn btn-moodle">'+i.extraBtn.text+'</a>';
+  }
+  const plain=i.ans.replace(/<br>/g,"\n").replace(/<[^>]+>/g,"");
+  h+='<div class="btn-row"><button class="act-btn btn-copy" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(plain)+'\'),\'تم نسخ الرد!\')">📋 نسخ الرد</button><a href="'+waLink(plain)+'" target="_blank" class="act-btn btn-wa">💬 إرسال عبر واتساب</a></div>';
+  return h;
+}
 function askId(id){const i=DATA.find(x=>x.id===id);if(!i)return;addMsg(i.title,"user");setTimeout(()=>addMsg(formatAns(i),"bot"),250);}
-function sendMsg(){const txt=input.value.trim();if(!txt)return;addMsg(txt.replace(/</g,"&lt;"),"user");input.value="";const norm=txt.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');let best=null,max=0;DATA.forEach(i=>{let s=0;i.keys.forEach(k=>{if(norm.includes(k))s++;});if(s>max){max=s;best=i;}});setTimeout(()=>{if(best)addMsg(formatAns(best),"bot");else addMsg('لم أجد إجابة مطابقة لسؤالك 🤖.<br><br>اختر من زر <b>(🔄 القائمة)</b> بالأعلى، أو أرسل سؤالك مباشرة للدعم الفني:<a href="'+waLink("السلام عليكم، لدي استفسار: "+txt)+'" target="_blank" class="act-btn btn-wa">💬 إرسال الاستفسار عبر واتساب</a>',"bot");},300);}
-function shareApp(){const u=window.location.href;if(navigator.share)navigator.share({title:document.title,url:u});else{navigator.clipboard.writeText(u);alert("تم نسخ الرابط بنجاح!");}}
+function sendMsg(){const txt=input.value.trim();if(!txt)return;addMsg(txt.replace(/</g,"&lt;"),"user");input.value="";const norm=txt.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');let best=null,max=0;DATA.forEach(i=>{let s=0;i.keys.forEach(k=>{if(norm.includes(k))s++;});if(s>max){max=s;best=i;}});setTimeout(()=>{if(best)addMsg(formatAns(best),"bot");else addMsg('لم أجد إجابة مطابقة لسؤالك 🤖.<br><br>اختر من زر <b>(🔄 القائمة)</b> بالأعلى، أو أرسل سؤالك مباشرة للدعم الفني:<div class="btn-row"><a href="'+waLink("السلام عليكم، لدي استفسار: "+txt)+'" target="_blank" class="act-btn btn-wa">💬 إرسال الاستفسار عبر واتساب</a></div>',"bot");},300);}
+function shareApp(){const u=window.location.href;if(navigator.share)navigator.share({title:document.title,url:u});else copyText(u,"تم نسخ رابط البوابة لمشاركته!");}
 window.onload=showWelcome;
 </script>
 </body>
