@@ -1,364 +1,178 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>داعم مودل وأولياء الأمور - مدرسة ذكور غزة الجديدة الإعدادية أ</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #0f766e;
-            --primary-dark: #115e59;
-            --primary-light: #ccfbf1;
-            --secondary: #0284c7;
-            --bg-color: #f0f4f8;
-            --chat-bg: #ffffff;
-            --user-msg: #0f766e;
-            --bot-msg: #f1f5f9;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --whatsapp: #25D366;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>داعم مودل وأولياء الأمور - مدرسة ذكور غزة الجديدة الإعدادية أ</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{
+  --p:#0f766e; --pd:#115e59; --pl:#f0fdfa; --s:#0284c7;
+  --bg:#eef2f6; --txt:#1e293b; --mut:#64748b; --wa:#25D366; --bdr:#e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif}
+body{background:var(--bg);color:var(--txt);display:flex;justify-content:center;height:100dvh;overflow:hidden}
+.app{width:100%;max-width:600px;background:#fff;display:flex;flex-direction:column;height:100%;box-shadow:0 12px 30px rgba(0,0,0,.1)}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Tajawal', sans-serif;
-        }
+/* الرأس */
+.header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 12px rgba(0,0,0,.12);z-index:10}
+.h-info{display:flex;align-items:center;gap:11px}
+.avatar{width:44px;height:44px;background:#fff;color:var(--p);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.h-titles h1{font-size:15.5px;font-weight:800;line-height:1.3}
+.h-titles p{font-size:11.5px;opacity:.92;display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;background:#4ade80;border-radius:50%;display:inline-block}
+.h-actions{display:flex;gap:6px}
+.icon-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.icon-btn:active{transform:scale(.95)}
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-        }
+/* شريط الاختصارات */
+.quick-bar{background:#f8fafc;padding:9px 12px;border-bottom:1px solid var(--bdr);display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.quick-bar::-webkit-scrollbar{display:none}
+.chip{background:#fff;border:1px solid #cbd5e1;color:var(--pd);padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.15s}
+.chip:hover,.chip:active{background:var(--p);color:#fff;border-color:var(--p)}
 
-        .app-container {
-            width: 100%;
-            max-width: 600px;
-            background: var(--chat-bg);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            position: relative;
-        }
+/* منطقة المحادثة */
+.chat-box{flex:1;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background-color:#f8fafc;background-image:radial-gradient(#cbd5e1 .75px,transparent .75px);background-size:18px 18px}
+.msg{max-width:88%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.65;animation:pop .22s ease-out;word-wrap:break-word}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.bot{background:#fff;color:var(--txt);align-self:flex-start;border-bottom-right-radius:4px;border:1px solid var(--bdr);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.user{background:var(--p);color:#fff;align-self:flex-end;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(15,118,110,.2)}
+.time{display:block;font-size:10px;margin-top:5px;opacity:.65;text-align:left}
 
-        /* Header */
-        .header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            z-index: 10;
-        }
+/* شبكة الأسئلة */
+.menu-grid{display:grid;gap:7px;margin-top:10px}
+.opt-btn{background:var(--pl);border:1px solid #99f6e4;color:var(--pd);padding:10px 12px;border-radius:11px;text-align:right;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:.15s}
+.opt-btn:hover{background:var(--p);color:#fff}
 
-        .header-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+/* أزرار الإجراءات */
+.act-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:10px 14px;border-radius:9px;text-decoration:none;font-size:13.5px;font-weight:700;width:100%;color:#fff;border:none;cursor:pointer}
+.btn-moodle{background:var(--s)}
+.btn-wa{background:var(--wa)}
 
-        .bot-avatar {
-            width: 44px;
-            height: 44px;
-            background: white;
-            color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: 800;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-            flex-shrink: 0;
-        }
-
-        .header-titles h1 {
-            font-size: 16px;
-            font-weight: 800;
-            line-height: 1.3;
-        }
-
-        .header-titles p {
-            font-size: 12px;
-            opacity: 0.9;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .online-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #4ade80;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .reset-btn {
-            background: rgba(255, 255, 255, 0.18);
-            border: none;
-            color: white;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .reset-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        /* Quick Chips Bar */
-        .quick-bar {
-            background: #f8fafc;
-            padding: 10px 12px;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            flex-shrink: 0;
-        }
-
-        .quick-bar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .chip {
-            background: white;
-            border: 1px solid #cbd5e1;
-            color: var(--primary-dark);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12.5px;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-        }
-
-        .chip:hover, .chip:active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        /* Chat Area */
-        .chat-box {
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            background-image: radial-gradient(#cbd5e1 0.7px, transparent 0.7px);
-            background-size: 18px 18px;
-            background-color: #f8fafc;
-        }
-
-        .message {
-            max-width: 86%;
-            padding: 12px 15px;
-            border-radius: 16px;
-            font-size: 14.5px;
-            line-height: 1.6;
-            position: relative;
-            animation: fadeIn 0.25s ease-out;
-            word-wrap: break-word;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .bot-message {
-            background: white;
-            color: var(--text-main);
-            align-self: flex-start;
-            border-bottom-right-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2e8f0;
-        }
-
-        .user-message {
-            background: var(--user-msg);
-            color: white;
-            align-self: flex-end;
-            border-bottom-left-radius: 4px;
-            box-shadow: 0 2px 8px rgba(15, 118, 110, 0.2);
-        }
-
-        .msg-time {
-            display: block;
-            font-size: 10px;
-            margin-top: 5px;
-            opacity: 0.7;
-            text-align: left;
-        }
-
-        /* Menu Buttons inside Chat */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .menu-option-btn {
-            background: #f0fdfa;
-            border: 1px solid #99f6e4;
-            color: var(--primary-dark);
-            padding: 10px 12px;
-            border-radius: 10px;
-            text-align: right;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: 0.2s;
-        }
-
-        .menu-option-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Action Links inside Bot Answer */
-        .action-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-top: 10px;
-            padding: 9px 14px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            width: 100%;
-            text-align: center;
-            transition: 0.2s;
-        }
-
-        .btn-moodle {
-            background: var(--secondary);
-            color: white;
-        }
-
-        .btn-whatsapp {
-            background: var(--whatsapp);
-            color: white;
-        }
-
-        /* Typing indicator */
-        .typing {
-            display: flex;
-            gap: 4px;
-            padding: 12px 16px;
-            background: white;
-            border-radius: 16px;
-            align-self: flex-start;
-            border: 1px solid #e2e8f0;
-            width: fit-content;
-        }
-
-        .typing span {
-            width: 7px;
-            height: 7px;
-            background: #94a3b8;
-            border-radius: 50%;
-            animation: bounce 1.3s infinite ease-in-out;
-        }
-
-        .typing span:nth-child(1) { animation-delay: -0.32s; }
-        .typing span:nth-child(2) { animation-delay: -0.16s; }
-
-        @keyframes bounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-
-        /* Input Area */
-        .input-area {
-            padding: 10px 12px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .input-area input {
-            flex: 1;
-            padding: 11px 15px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 24px;
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-            background: #f8fafc;
-        }
-
-        .input-area input:focus {
-            border-color: var(--primary);
-            background: white;
-        }
-
-        .send-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 18px;
-            flex-shrink: 0;
-            transition: 0.2s;
-        }
-
-        .send-btn:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-        }
-
-        .footer-credit {
-            text-align: center;
-            font-size: 11px;
-            color: var(--text-muted);
-            padding: 4px;
-            background: #f8fafc;
-            border-top: 1px solid #f1f5f9;
-        }
-    </style>
+/* الإدخال */
+.input-area{padding:10px 12px;background:#fff;border-top:1px solid var(--bdr);display:flex;gap:8px;align-items:center}
+.input-area input{flex:1;padding:11px 15px;border:1.5px solid #cbd5e1;border-radius:24px;font-size:14px;outline:none;background:#f8fafc}
+.input-area input:focus{border-color:var(--p);background:#fff}
+.send-btn{width:44px;height:44px;border-radius:50%;background:var(--p);color:#fff;border:none;cursor:pointer;font-size:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.credit{text-align:center;font-size:11px;color:var(--mut);padding:5px;background:#f8fafc;border-top:1px solid #f1f5f9}
+</style>
 </head>
 <body>
 
-<div class="app-container">
-    <!-- رأس الصفحة -->
-    <div class="header">
-        <div class="header-info">
-            <div class="bot-avatar">🎓</div>
-            <div class="header-titles">
-                <h1>داعم مودل وأولياء الأمور</h1>
-                <p><span class="online-dot"></span> مدرسة ذكور غزة الجديدة الإعدادية أ</p>
-            </div>
-        </div>
+<div class="app">
+  <div class="header">
+    <div class="h-info">
+      <div class="avatar">🏫</div>
+      <div class="h-titles">
+        <h1>داعم مودل وأولياء الأمور</h1>
+        <p><span class="dot"></span> مدرسة ذكور غزة الجديدة الإعدادية أ</p>
+      </div>
+    </div>
+    <div class="h-actions">
+      <button class="icon-btn" onclick="shareApp()">🔗 مشاركة</button>
+      <button class="icon-btn" onclick="showWelcome()">🔄 القائمة</button>
+    </div>
+  </div>
+
+  <div class="quick-bar">
+    <button class="chip" onclick="askId('login')">🔑 طريقة الدخول</button>
+    <button class="chip" onclick="askId('password')">🔒 نسيت كلمة المرور</button>
+    <button class="chip" onclick="askId('link')">🌐 رابط المنصة</button>
+    <button class="chip" onclick="askId('whatsapp')">💬 مجموعات الواتساب</button>
+    <button class="chip" onclick="askId('exams')">📝 الاختبارات الشهرية</button>
+    <button class="chip" onclick="askId('support')">📞 تواصل مع الدعم</button>
+  </div>
+
+  <div class="chat-box" id="chatBox"></div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="اكتب سؤالك هنا (مثلاً: نسيت الباسورد)..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <button class="send-btn" onclick="sendMsg()">➤</button>
+  </div>
+
+  <div class="credit">إعداد: أ. إبراهيم مهدي | الدعم الفني لمنصة Moodle - مدرسة ذكور غزة الجديدة الإعدادية أ</div>
+</div>
+
+<script>
+const CONFIG = {
+  school: "مدرسة ذكور غزة الجديدة الإعدادية أ",
+  moodleUrl: "https://unrwa.org",
+  whatsapp: "972599565352"
+};
+
+const DATA = [
+  {
+    id: "login",
+    title: "🔑 طريقة الدخول إلى منصة Moodle",
+    keys: ["دخول","تسجيل","افتح","حساب","اسم المستخدم","هويه","طريقه","كيف","ادخل"],
+    ans: "للدخول إلى حساب الطالب على منصة <b>Moodle</b>:<br><br>1️⃣ افتح رابط المنصة بالأسفل.<br>2️⃣ في خانة <b>اسم المستخدم (Username)</b>: اكتب رقم هوية الطالب (9 أرقام).<br>3️⃣ في خانة <b>كلمة المرور (Password)</b>: اكتب كلمة المرور الخاصة بالطالب.<br>4️⃣ اضغط على <b>تسجيل الدخول (Log in)</b>.",
+    btnText: "🌐 فتح منصة Moodle الآن",
+    btnUrl: CONFIG.moodleUrl,
+    btnClass: "btn-moodle"
+  },
+  {
+    id: "password",
+    title: "🔒 نسيت كلمة المرور أو لا تعمل",
+    keys: ["كلمه المرور","باسورد","السر","نسيت","مقفول","خطا","تغيير","استعاده","رمز"],
+    ans: "إذا نسيت كلمة المرور أو ظهرت رسالة خطأ عند الدخول:<br><br>• تأكد من تحويل لوحة المفاتيح إلى <b>اللغة الإنجليزية</b>.<br>• تأكد من كتابة رقم الهوية بدون مسافات.<br>• لإعادة تعيين كلمة المرور فوراً، اضغط على الزر بالأسفل وأرسل <b>(اسم الطالب رباعي + رقم الهوية + الصف والشعبة)</b>.",
+    btnText: "💬 طلب إعادة تعيين كلمة المرور عبر واتساب",
+    btnUrl: `https://wa.me{CONFIG.whatsapp}?text=${encodeURIComponent("السلام عليكم، أرجو إعادة تعيين كلمة مرور المودل للطالب:\nالاسم رباعي:\nرقم الهوية:\nالصف والشعبة:")}`,
+    btnClass: "btn-wa"
+  },
+  {
+    id: "link",
+    title: "🌐 رابط منصة Moodle الرسمي",
+    keys: ["رابط","موقع","لينك","صفحه","عنوان"],
+    ans: "يمكنك الدخول مباشرة إلى منصة التعليم الإلكتروني <b>Moodle</b> عبر الرابط الرسمي المعتمد من الأونروا بالضغط على الزر أدناه:",
+    btnText: "🚀 الانتقال إلى منصة Moodle",
+    btnUrl: CONFIG.moodleUrl,
+    btnClass: "btn-moodle"
+  },
+  {
+    id: "whatsapp",
+    title: "💬 الانضمام لمجموعات الواتساب المدرسية",
+    keys: ["واتساب","مجموعه","جروب","كروب","واتس","اضافه","رقم"],
+    ans: "لإضافة رقم ولي الأمر إلى مجموعة الواتساب الخاصة بصف وشعبة ابنكم، يرجى إرسال:<br><br>1️⃣ <b>اسم الطالب رباعي</b>.<br>2️⃣ <b>الصف والشعبة</b>.<br>3️⃣ <b>رقم الجوال</b> المراد إضافته للمجموعة.",
+    btnText: "📲 إرسال البيانات للانضمام للمجموعة",
+    btnUrl: `https://wa.me{CONFIG.whatsapp}?text=${encodeURIComponent("السلام عليكم، أرجو إضافة رقمي لمجموعة الواتساب المدرسية:\nاسم الطالب رباعي:\nالصف والشعبة:")}`,
+    btnClass: "btn-wa"
+  },
+  {
+    id: "exams",
+    title: "📝 حل الاختبارات الشهرية والواجبات",
+    keys: ["اختبار","امتحان","واجب","نشاط","حل","درجه","علامه","تقييم","شهري"],
+    ans: "لحل الاختبارات أو الأنشطة على المنصة:<br><br>1️⃣ بعد تسجيل الدخول اختر <b>المادة الدراسية</b>.<br>2️⃣ اضغط على أيقونة الاختبار أو الواجب.<br>3️⃣ اختر <b>محاولة أداء الاختبار الآن</b>.<br>4️⃣ بعد الانتهاء من الإجابة اضغط <b>تسليم الكل وإنهاء</b> لضمان رصد العلامة.",
+    btnText: "🌐 الدخول لحل الاختبارات الآن",
+    btnUrl: CONFIG.moodleUrl,
+    btnClass: "btn-moodle"
+  },
+  {
+    id: "edit",
+    title: "✏️ تعديل اسم الطالب أو الشعبة أو الجوال",
+    keys: ["تعديل","تحديث","نقل","شعبه","غلط","اسم","بيانات"],
+    ans: "في حال وجود خطأ في اسم الطالب أو تم نقله لشعبة أخرى أو تغيّر رقم الجوال، تواصل معنا عبر الزر أدناه لتحديث البيانات في سجلات المدرسة ومنصة Moodle:",
+    btnText: "📝 طلب تحديث بيانات الطالب",
+    btnUrl: `https://wa.me{CONFIG.whatsapp}?text=${encodeURIComponent("السلام عليكم، أود تحديث بيانات الطالب:\nالاسم:\nرقم الهوية:\nالتعديل المطلوب:")}`,
+    btnClass: "btn-wa"
+  },
+  {
+    id: "support",
+    title: "📞 التحدث مع مسؤول الدعم الفني",
+    keys: ["مساعده","دعم","تواصل","مشكله","استفسار","ابراهيم","مدير","معلم"],
+    ans: `يسعدنا خدمتكم والرد على جميع استفساراتكم في <b>${CONFIG.school}</b>. يمكنك مراسلة الدعم الفني مباشرة عبر واتساب:`,
+    btnText: "💬 مراسلة الدعم الفني على واتساب",
+    btnUrl: `https://wa.me{CONFIG.whatsapp}?text=${encodeURIComponent("السلام عليكم، لدي استفسار بخصوص منصة Moodle:")}`,
+    btnClass: "btn-wa"
+  }
+];
+
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("userInput");
+
+function timeNow(){
+  return new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+}
+
+function addMsg(html, type){
+  const d = document.createElement("div");
+  d.className = `msg ${type}`;
